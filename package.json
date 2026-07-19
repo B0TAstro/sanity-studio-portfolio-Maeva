@@ -10,6 +10,7 @@
     "deploy-graphql": "sanity graphql deploy",
     "dev": "sanity dev",
     "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "lint:fix": "eslint . --fix",
     "start": "sanity start"
   },
