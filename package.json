@@ -9,6 +9,8 @@
     "deploy": "sanity deploy",
     "deploy-graphql": "sanity graphql deploy",
     "dev": "sanity dev",
+    "format": "prettier --write .",
+    "lint:fix": "eslint . --fix",
     "start": "sanity start"
   },
   "keywords": [
