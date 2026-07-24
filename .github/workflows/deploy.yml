@@ -1,4 +1,4 @@
-name: 🚀 Deploy Studio to GitHub Pages
+name: 🚀 Deploy
 
 on:
   push:
