@@ -1,9 +1,13 @@
-import {defineArrayMember, defineField, defineType} from 'sanity'
+// schemas/home.ts
 
-export const homeType = defineType({
-  name: 'home',
-  title: 'Accueil',
+import {defineArrayMember, defineField, defineType} from 'sanity'
+import {BiHome} from 'react-icons/bi'
+
+const homeType = defineType({
+  name: 'homePage',
+  title: 'Accueil - Page',
   type: 'document',
+  icon: BiHome,
   fields: [
     defineField({
       name: 'title',
@@ -96,8 +100,22 @@ export const homeType = defineType({
         }),
       ],
     }),
+    defineField({
+      name: 'seo',
+      title: 'SEO',
+      type: 'reference',
+      to: [{type: 'seoSettings'}],
+    }),
+    defineField({
+      name: 'contactForm',
+      title: 'Formulaire de contact',
+      type: 'reference',
+      to: [{type: 'contactForm'}],
+    }),
   ],
   preview: {
     prepare: () => ({title: 'Accueil'}),
   },
 })
+
+export default homeType

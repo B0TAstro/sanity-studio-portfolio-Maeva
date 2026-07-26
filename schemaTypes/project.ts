@@ -1,60 +1,36 @@
-import {defineField, defineType} from 'sanity'
+// schemas/project.ts
 
-export const projectType = defineType({
-  name: 'project',
-  title: 'Projet',
+import {defineField, defineType} from 'sanity'
+import {BiBriefcase} from 'react-icons/bi'
+
+const projectType = defineType({
+  name: 'projectPage',
+  title: 'Projet - Page',
   type: 'document',
+  icon: BiBriefcase,
   fields: [
     defineField({
       name: 'title',
       title: 'Titre',
       type: 'string',
+      initialValue: 'Project',
       validation: (rule) => rule.required(),
     }),
     defineField({
-      name: 'slug',
-      title: 'Slug',
-      type: 'slug',
-      options: {source: 'title', maxLength: 96},
-      validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: 'category',
-      title: 'Categorie',
+      name: 'subtitle',
+      title: 'Sous-titre',
       type: 'string',
     }),
     defineField({
-      name: 'description',
-      title: 'Description courte',
+      name: 'paragraph',
+      title: 'Paragraphe',
       type: 'text',
-      rows: 3,
-      validation: (rule) => rule.max(240).warning('Garde une description courte pour la home.'),
-    }),
-    defineField({
-      name: 'coverImage',
-      title: 'Image de couverture',
-      type: 'image',
-      options: {hotspot: true},
-      fields: [
-        defineField({
-          name: 'alt',
-          title: 'Texte alternatif',
-          type: 'string',
-          validation: (rule) => rule.required().warning('Important pour accessibilite et SEO.'),
-        }),
-      ],
-    }),
-    defineField({
-      name: 'url',
-      title: 'Lien du projet',
-      type: 'url',
+      rows: 5,
     }),
   ],
   preview: {
-    select: {
-      title: 'title',
-      subtitle: 'category',
-      media: 'coverImage',
-    },
+    prepare: () => ({title: 'Project'}),
   },
 })
+
+export default projectType
