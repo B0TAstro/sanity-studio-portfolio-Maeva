@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SANITY_STUDIO_BASE_PATH: /sanity-studio-portfolio-Maeva
+  SANITY_STUDIO_BASE_PATH: ${{ vars.SANITY_STUDIO_BASE_PATH }}
 
 jobs:
   build:
@@ -37,6 +37,10 @@ jobs:
 
       - name: 📦 Install dependencies
         run: npm ci
+
+      - name: 🔐 Validate Studio variables
+        run: |
+          test -n "$SANITY_STUDIO_BASE_PATH" || (echo "Missing SANITY_STUDIO_BASE_PATH repository variable" && exit 1)
 
       - name: 🧹 Lint
         run: npm run lint:fix
