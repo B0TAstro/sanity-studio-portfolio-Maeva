@@ -1,13 +1,13 @@
 // schemas/projects.ts
 
 import {defineArrayMember, defineField, defineType} from 'sanity'
-import {BiCollection} from 'react-icons/bi'
+import {BiArchive} from 'react-icons/bi'
 
 const projectsType = defineType({
   name: 'projectsPage',
-  title: 'Projets - Page',
+  title: 'Projets - List',
   type: 'document',
-  icon: BiCollection,
+  icon: BiArchive,
   fields: [
     defineField({
       name: 'title',
@@ -15,17 +15,6 @@ const projectsType = defineType({
       type: 'string',
       initialValue: 'Projets',
       validation: (rule) => rule.required(),
-    }),
-    defineField({
-      name: 'subtitle',
-      title: 'Sous-titre',
-      type: 'string',
-    }),
-    defineField({
-      name: 'paragraph',
-      title: 'Paragraphe',
-      type: 'text',
-      rows: 5,
     }),
     defineField({
       name: 'projectListMode',
@@ -45,25 +34,24 @@ const projectsType = defineType({
       name: 'customProjects',
       title: 'Ordre personnalisé des projets',
       type: 'array',
-      description: 'Le premier élément sera affiché en premier, le dernier en dernier.',
+      description: 'Le premier élément sera affiché en premier, le dernier en dernier',
       hidden: ({parent}) => parent?.projectListMode !== 'custom',
       of: [defineArrayMember({type: 'reference', to: [{type: 'projectPage'}]})],
     }),
-    defineField({
-      name: 'seo',
-      title: 'SEO',
-      type: 'reference',
-      to: [{type: 'seoSettings'}],
-    }),
-    defineField({
-      name: 'contactForm',
-      title: 'Formulaire de contact',
-      type: 'reference',
-      to: [{type: 'contactFormSettings'}],
-    }),
   ],
   preview: {
-    prepare: () => ({title: 'Page Projets'}),
+    select: {
+      projectListMode: 'projectListMode',
+    },
+    prepare(selection: {projectListMode?: 'year' | 'custom'}) {
+      const {projectListMode} = selection
+      const modeLabel = projectListMode === 'custom' ? 'Liste personnalisée' : 'Lister par année'
+
+      return {
+        title: 'Projets - List',
+        subtitle: `Mode: ${modeLabel}`,
+      }
+    }
   },
 })
 

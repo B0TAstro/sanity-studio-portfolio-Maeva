@@ -1,13 +1,13 @@
 // schemas/services.ts
 
 import {defineField, defineType} from 'sanity'
-import {BiCog} from 'react-icons/bi'
+import {BiBriefcaseAlt2} from 'react-icons/bi'
 
 const servicesType = defineType({
   name: 'servicesPage',
-  title: 'Services',
+  title: 'Services - Page',
   type: 'document',
-  icon: BiCog,
+  icon: BiBriefcaseAlt2,
   fields: [
     defineField({
       name: 'title',

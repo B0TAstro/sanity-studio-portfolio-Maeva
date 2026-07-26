@@ -6,10 +6,10 @@ import seoType from './seo'
 import servicesType from './services'
 
 export const schemaTypes = [
+  seoType,
   homeType,
   servicesType,
   projectsType,
   projectType,
-  seoType,
   contactFormType,
 ]

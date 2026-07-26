@@ -1,13 +1,13 @@
 // schemas/project.ts
 
-import {defineField, defineType} from 'sanity'
-import {BiBriefcase} from 'react-icons/bi'
+import { defineField, defineType } from 'sanity'
+import { BiBookmarkPlus } from 'react-icons/bi'
 
 const projectType = defineType({
   name: 'projectPage',
-  title: 'Projet - Page',
+  title: 'Projet - Item',
   type: 'document',
-  icon: BiBriefcase,
+  icon: BiBookmarkPlus,
   fields: [
     defineField({
       name: 'title',
@@ -29,7 +29,16 @@ const projectType = defineType({
     }),
   ],
   preview: {
-    prepare: () => ({title: 'Project'}),
+    select: {
+      title: 'title',
+      subtitle: 'subtitle',
+    },
+    prepare({ title, subtitle }) {
+      return {
+        title: title,
+        subtitle: subtitle || 'Projet - Item',
+      }
+    },
   },
 })
 
