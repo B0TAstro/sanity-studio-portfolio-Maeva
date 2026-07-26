@@ -47,7 +47,7 @@ const projectsType = defineType({
       type: 'array',
       description: 'Le premier élément sera affiché en premier, le dernier en dernier.',
       hidden: ({parent}) => parent?.projectListMode !== 'custom',
-      of: [defineArrayMember({type: 'reference', to: [{type: 'project'}]})],
+      of: [defineArrayMember({type: 'reference', to: [{type: 'projectPage'}]})],
     }),
     defineField({
       name: 'seo',
@@ -59,7 +59,7 @@ const projectsType = defineType({
       name: 'contactForm',
       title: 'Formulaire de contact',
       type: 'reference',
-      to: [{type: 'contactForm'}],
+      to: [{type: 'contactFormSettings'}],
     }),
   ],
   preview: {

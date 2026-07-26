@@ -59,7 +59,7 @@ const homeType = defineType({
       name: 'selectedProjects',
       title: 'Projets affiches',
       type: 'array',
-      of: [defineArrayMember({type: 'reference', to: [{type: 'project'}]})],
+      of: [defineArrayMember({type: 'reference', to: [{type: 'projectPage'}]})],
     }),
     defineField({
       name: 'contactTitle',
@@ -110,7 +110,7 @@ const homeType = defineType({
       name: 'contactForm',
       title: 'Formulaire de contact',
       type: 'reference',
-      to: [{type: 'contactForm'}],
+      to: [{type: 'contactFormSettings'}],
     }),
   ],
   preview: {
